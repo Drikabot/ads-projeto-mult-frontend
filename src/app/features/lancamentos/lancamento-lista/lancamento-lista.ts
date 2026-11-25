@@ -12,18 +12,30 @@ import { LancamentoForm } from '../lancamento-form/lancamento-form';
 })
 
 export class LancamentoLista implements OnInit {
-  readonly usuarioId = 1; // APENAS para laboratório, sem JWT
   lancamentos = signal<LancamentoResponse[]>([]);
   carregando = signal(false);
   erro = signal('');
+  lancamentoSelecionado: LancamentoResponse | null = null;
  
   constructor(private lancamentoService: LancamentoService) {}
   ngOnInit(): void { this.carregar(); }
+  
+  editar(lancamento: LancamentoResponse): void {
+     this.lancamentoSelecionado = { ...lancamento };
+   }
  
+   aoSalvar(): void {
+     this.lancamentoSelecionado = null;
+     this.carregar();
+   }
+ 
+   aoCancelar(): void {
+     this.lancamentoSelecionado = null;
+   }
   carregar(): void {
     this.carregando.set(true);
     this.erro.set('');
-    this.lancamentoService.listar(this.usuarioId).subscribe({
+    this.lancamentoService.listar().subscribe({
       next: dados => {
         this.lancamentos.set(dados);
         this.carregando.set(false);

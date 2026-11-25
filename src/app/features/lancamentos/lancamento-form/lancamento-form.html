@@ -29,7 +29,7 @@
   </div>
   <div class="col-12">
     <button class="btn btn-primary" type="submit" [disabled]="salvando()">
-      {{ salvando() ? 'Salvando...' : 'Cadastrar lançamento' }}
+      {{ lancamento() === null ? 'Cadastrar lançamento' : 'Salvar alterações' }}
     </button>
   </div>
   @if (erro()) { <div class="alert alert-danger">{{ erro() }}</div> }
