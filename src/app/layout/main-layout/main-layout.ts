@@ -11,6 +11,7 @@ import { AuthService } from '../../core/services/auth.service';
 export class MainLayout {
   private auth = inject(AuthService);
   private router = inject(Router);
+  
   sair() {
     this.auth.logout();
     this.router.navigate(['/login']);

@@ -19,19 +19,7 @@ export class LancamentoLista implements OnInit {
  
   constructor(private lancamentoService: LancamentoService) {}
   ngOnInit(): void { this.carregar(); }
-  
-  editar(lancamento: LancamentoResponse): void {
-     this.lancamentoSelecionado = { ...lancamento };
-   }
  
-   aoSalvar(): void {
-     this.lancamentoSelecionado = null;
-     this.carregar();
-   }
- 
-   aoCancelar(): void {
-     this.lancamentoSelecionado = null;
-   }
   carregar(): void {
     this.carregando.set(true);
     this.erro.set('');
@@ -47,5 +35,38 @@ export class LancamentoLista implements OnInit {
       }
     });
   }
-}
+  editar(lacamento: LancamentoResponse): void {
+    this.lancamentoSelecionado = { ...lacamento };
+  }
 
+  excluir(id: number): void {
+    if (!confirm('Deseja excluir o lançamento?')) {
+        return;
+    }
+
+    this.lancamentoService.excluir(id).subscribe({
+        next: () => {
+            this.lancamentos.update(lista =>
+                lista.filter(
+                    item => item.id !== id
+                )
+            );
+        },
+        error: () => {
+            this.erro.set(
+                'Erro ao excluir lançamento.'
+            );
+        }
+    });
+  }
+
+  aoSalvar(): void {
+    this.lancamentoSelecionado = null;
+    this.carregar();
+  }
+
+  aoCancelar(): void {
+    this.lancamentoSelecionado = null;
+  }
+
+}
